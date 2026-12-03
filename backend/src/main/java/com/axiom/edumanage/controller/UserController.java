@@ -1,0 +1,15 @@
+package com.axiom.edumanage.controller;
+import com.axiom.edumanage.service.AuthService;import com.axiom.edumanage.repository.UserRepository;import com.axiom.edumanage.entity.User;import com.axiom.edumanage.exception.ApiException;
+import org.springframework.web.bind.annotation.*;import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;import org.springframework.http.HttpStatus;import org.springframework.data.domain.*;import jakarta.validation.Valid;import jakarta.validation.constraints.*;import java.security.Principal;import java.util.*;
+@RestController @RequestMapping("/api/users") public class UserController {
+ final AuthService auth;final UserRepository repo;final BCryptPasswordEncoder encoder;
+ public UserController(AuthService a,UserRepository r,BCryptPasswordEncoder e){auth=a;repo=r;encoder=e;}
+ public record Input(@NotBlank String name,@Email @NotBlank String email,@Pattern(regexp="ADMIN|TEACHER|STUDENT|PARENT") @NotBlank String role,boolean enabled,String password){}
+ public record Output(Long id,String name,String email,String role,boolean enabled){}
+ void check(Principal p){if(!auth.current(p.getName()).getRole().equals("ADMIN"))throw new ApiException(HttpStatus.FORBIDDEN,"Administrator access required");}
+ Output dto(User u){return new Output(u.getId(),u.getName(),u.getEmail(),u.getRole(),u.isEnabled());}
+ @GetMapping public Map<String,Object> list(Principal p,@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size,@RequestParam(defaultValue="") String search){check(p);var all=repo.findAll(Sort.by("id")).stream().filter(u->(u.getName()+u.getEmail()).toLowerCase().contains(search.toLowerCase())).map(this::dto).toList();int start=Math.min(Math.max(0,page)*Math.min(Math.max(1,size),100),all.size());return Map.of("items",all.subList(start,Math.min(start+Math.min(Math.max(1,size),100),all.size())),"total",all.size());}
+ @PostMapping public Output create(Principal p,@Valid @RequestBody Input d){check(p);var u=new User();apply(u,d,true);return dto(repo.save(u));}
+ @PutMapping("/{id}") public Output update(Principal p,@PathVariable Long id,@Valid @RequestBody Input d){check(p);var u=repo.findById(id).orElseThrow(()->new ApiException(HttpStatus.NOT_FOUND,"User not found"));if(u.getEmail().equals(p.getName())&&(!d.enabled()||!d.role().equals("ADMIN")))throw new ApiException(HttpStatus.BAD_REQUEST,"You cannot remove your own administrator access");if(!u.getRole().equals(d.role()))throw new ApiException(HttpStatus.BAD_REQUEST,"Create a new account to change role; existing profiles have fixed roles");apply(u,d,false);return dto(repo.save(u));}
+ void apply(User u,Input d,boolean fresh){u.setName(d.name());u.setEmail(d.email().toLowerCase().trim());u.setRole(d.role());u.setEnabled(d.enabled());if(fresh||d.password()!=null&&!d.password().isBlank()){if(d.password()==null||d.password().length()<10||d.password().length()>72)throw new ApiException(HttpStatus.BAD_REQUEST,"Password must contain 10–72 characters");u.setPassword(encoder.encode(d.password()));}}
+}

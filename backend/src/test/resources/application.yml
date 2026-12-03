@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:edu;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:seed.sql
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+app:
+  jwt-secret: test-only-secret-with-more-than-thirty-two-characters
+  cors-origins: http://localhost:5173
+  demo: false

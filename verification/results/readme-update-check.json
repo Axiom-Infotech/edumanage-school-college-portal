@@ -1,0 +1,10 @@
+{
+  "scope": "README and documentation screenshots only",
+  "local_link_occurrences_verified": 42,
+  "toc_anchors_verified": 23,
+  "screenshots": 9,
+  "all_four_portals": "present",
+  "gallery_position": "last section",
+  "application_source_and_existing_reports": "unchanged byte-for-byte",
+  "functional_tests_this_update": "not rerun; prior dated reports retained"
+}

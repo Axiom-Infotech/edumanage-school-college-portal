@@ -1,0 +1,8 @@
+{
+  "schema_seed_second_run": "passed",
+  "classroom_upgrade": "passed",
+  "upgrade_repeat": "passed",
+  "roles": 4,
+  "users": 81,
+  "foreign_keys": 29
+}

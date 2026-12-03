@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.axiom.edumanage.PortalIntegrationTest" tests="31" skipped="0" failures="0" errors="0" timestamp="2026-11-22T17:37:24.117Z" hostname="9daf2751cde3" time="9.716">
+  <properties/>
+  <testcase name="parentFeeLedgerIsLinkedOnly()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.634"/>
+  <testcase name="parentCannotCreatePayment()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.302"/>
+  <testcase name="teacherCanEnterResultsForOwnSubject()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.291"/>
+  <testcase name="teacherCannotEnterOtherSubjectResults()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.283"/>
+  <testcase name="adminCanUpdateStudent()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.295"/>
+  <testcase name="studentCannotManageStudents()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.285"/>
+  <testcase name="overpaymentRejected()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.301"/>
+  <testcase name="invalidSortIsSafelyIgnored()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.384"/>
+  <testcase name="duplicateAttendanceRejected()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.304"/>
+  <testcase name="invalidModuleDoesNotAllowSqlInjection()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.329"/>
+  <testcase name="adminCanRecordPaymentForUnpaidStudent()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.305"/>
+  <testcase name="registrationCannotEscalateRole()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.352"/>
+  <testcase name="studentCannotMarkOthersNotificationRead()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.298"/>
+  <testcase name="paginationWorks()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.294"/>
+  <testcase name="parentCannotReadOtherChild()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.289"/>
+  <testcase name="mixedClassAttendanceBatchRollsBack()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.319"/>
+  <testcase name="parentSeesOnlyThreeLinkedChildren()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.305"/>
+  <testcase name="studentCannotSubmitForOtherStudent()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.303"/>
+  <testcase name="teacherCannotAccessFeeLedger()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.291"/>
+  <testcase name="teacherCanCreateOwnAssignment()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.305"/>
+  <testcase name="dashboardCountsEveryAttendanceRecord()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.416"/>
+  <testcase name="invalidCredentialsRejected()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.29"/>
+  <testcase name="resultDateFilterIncludesEntireEndDay()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.301"/>
+  <testcase name="authenticationWorksAndDoesNotExposePassword()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.293"/>
+  <testcase name="studentCannotReadOtherResults()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.307"/>
+  <testcase name="marksAboveMaximumRejected()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.324"/>
+  <testcase name="parentCannotFilterIntoOtherChildAttendance()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.302"/>
+  <testcase name="teacherCannotCreateAnotherTeachersAssignment()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.353"/>
+  <testcase name="unauthenticatedDenied()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.016"/>
+  <testcase name="teacherCannotMarkOtherClassAttendance()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.298"/>
+  <testcase name="teacherCanMarkAssignedClassAttendance()" classname="com.axiom.edumanage.PortalIntegrationTest" time="0.323"/>
+  <system-out><![CDATA[23:07:19.967 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.axiom.edumanage.PortalIntegrationTest]: PortalIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:07:20.047 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.axiom.edumanage.EduManageApplication for test class com.axiom.edumanage.PortalIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-11-22T23:07:20.418+05:30  INFO 137 --- [    Test worker] c.axiom.edumanage.PortalIntegrationTest  : Starting PortalIntegrationTest using Java 17.0.21.1 with PID 137 (started by agent in /workspace/scratch/cceb210d155c/edumanage/backend)
+2026-11-22T23:07:20.423+05:30  INFO 137 --- [    Test worker] c.axiom.edumanage.PortalIntegrationTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-22T23:07:21.258+05:30  INFO 137 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T23:07:21.301+05:30  INFO 137 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 34 ms. Found 1 JPA repository interface.
+2026-11-22T23:07:21.619+05:30  INFO 137 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-22T23:07:21.747+05:30  INFO 137 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:edu user=SA
+2026-11-22T23:07:21.751+05:30  INFO 137 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-22T23:07:22.086+05:30  INFO 137 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-22T23:07:22.114+05:30  INFO 137 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+2026-11-22T23:07:22.133+05:30  INFO 137 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-22T23:07:22.231+05:30  INFO 137 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T23:07:22.285+05:30  INFO 137 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-22T23:07:22.780+05:30  INFO 137 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-22T23:07:22.816+05:30  INFO 137 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:07:23.560+05:30  INFO 137 --- [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-22T23:07:23.981+05:30  INFO 137 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-22T23:07:23.981+05:30  INFO 137 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-22T23:07:23.983+05:30  INFO 137 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-11-22T23:07:24.058+05:30  INFO 137 --- [    Test worker] c.axiom.edumanage.PortalIntegrationTest  : Started PortalIntegrationTest in 3.897 seconds (process running for 16.365)
+2026-11-22T23:07:24.108+05:30  WARN 137 --- [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-22T23:07:24.108+05:30  WARN 137 --- [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

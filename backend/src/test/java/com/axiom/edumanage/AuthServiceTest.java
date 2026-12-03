@@ -1,0 +1,9 @@
+package com.axiom.edumanage;
+import com.axiom.edumanage.service.AuthService;import com.axiom.edumanage.repository.UserRepository;import com.axiom.edumanage.entity.User;import com.axiom.edumanage.security.JwtService;import com.axiom.edumanage.dto.AuthDtos.Login;import com.axiom.edumanage.exception.ApiException;
+import org.junit.jupiter.api.Test;import java.util.Optional;import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import static org.mockito.Mockito.*;import static org.junit.jupiter.api.Assertions.*;
+class AuthServiceTest {
+ @Test void loginIssuesTokenAfterPasswordVerification(){var repo=mock(UserRepository.class);var encoder=mock(BCryptPasswordEncoder.class);var jwt=mock(JwtService.class);var u=new User();u.setEmail("a@example.edu");u.setPassword("hash");u.setRole("ADMIN");when(repo.findByEmail("a@example.edu")).thenReturn(Optional.of(u));when(encoder.matches("password","hash")).thenReturn(true);when(jwt.issue("a@example.edu")).thenReturn("signed");assertEquals("signed",new AuthService(repo,encoder,jwt,mock(org.springframework.jdbc.core.JdbcTemplate.class)).login(new Login("a@example.edu","password")).token());verify(jwt).issue("a@example.edu");}
+ @Test void disabledUsersNeverReceiveTokens(){var repo=mock(UserRepository.class);var jwt=mock(JwtService.class);var u=new User();u.setEnabled(false);when(repo.findByEmail("a@example.edu")).thenReturn(Optional.of(u));assertThrows(ApiException.class,()->new AuthService(repo,new BCryptPasswordEncoder(),jwt,mock(org.springframework.jdbc.core.JdbcTemplate.class)).login(new Login("a@example.edu","password")));verifyNoInteractions(jwt);}
+ @Test void tokenTamperingRejected(){var jwt=new JwtService("test-secret-key-longer-than-thirty-two-characters");var t=jwt.issue("student@example.edu");assertEquals("student@example.edu",jwt.subject(t));assertThrows(Exception.class,()->jwt.subject(t.substring(0,t.length()-6)+"broken"));}
+}

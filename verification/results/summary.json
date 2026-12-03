@@ -1,0 +1,33 @@
+{
+  "frontend_tests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "backend_tests": {
+    "passed": 37,
+    "failed": 0,
+    "errors": 0,
+    "runners": [
+      "Gradle clean test build",
+      "separate JUnit Platform run"
+    ]
+  },
+  "postgresql_version": "17.6",
+  "observed_live_http_checks": 140,
+  "observed_earlier_browser_checkpoints": 38,
+  "final_browser_rerun": "temporary evidence unavailable after environment restart",
+  "docker_runtime": "not executed",
+  "latest_frontend_revision": "Polish pass, 23 November 2026",
+  "latest_browser_observations": "Admin sign-in, Create assignment dialog, fee ledger and dashboard observed in Chromium; no automated cross-device claim",
+  "hosted_api_tests": {
+    "passed": 22,
+    "failed": 0,
+    "workflow_rounds": 2
+  },
+  "latest_revision": "Google Classroom optional links and access-request notification release",
+  "database_final_verification": "PostgreSQL 17.6 schema and seed passed",
+  "postgresql_final_checks": 2,
+  "classroom_upgrade": "passed, including idempotent repeat",
+  "backend_build": "passed, Java 17",
+  "frontend_build": "passed"
+}

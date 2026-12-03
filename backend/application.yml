@@ -1,0 +1,4 @@
+# Canonical configuration is src/main/resources/application.yml; see README.
+spring:
+  config:
+    import: classpath:application.yml

@@ -1,0 +1,12 @@
+package com.axiom.edumanage.service;
+import com.axiom.edumanage.dto.AuthDtos.*; import com.axiom.edumanage.entity.User; import com.axiom.edumanage.repository.UserRepository; import com.axiom.edumanage.security.JwtService; import com.axiom.edumanage.exception.ApiException;
+import org.springframework.jdbc.core.JdbcTemplate; import org.springframework.stereotype.Service; import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; import org.springframework.http.HttpStatus; import org.springframework.transaction.annotation.Transactional;
+@Service public class AuthService {
+ private final UserRepository users;private final BCryptPasswordEncoder encoder;private final JwtService jwt;private final JdbcTemplate jdbc;
+ public AuthService(UserRepository u,BCryptPasswordEncoder e,JwtService j,JdbcTemplate db){users=u;encoder=e;jwt=j;jdbc=db;}
+ public Account account(User u){return new Account(u.getId(),u.getName(),u.getEmail(),u.getRole());}
+ public User current(String email){return users.findByEmail(email).orElseThrow(()->new ApiException(HttpStatus.UNAUTHORIZED,"Account unavailable"));}
+ public Session login(Login d){var u=users.findByEmail(d.email().toLowerCase().trim()).orElseThrow(()->new ApiException(HttpStatus.UNAUTHORIZED,"Incorrect email or password"));if(!u.isEnabled()||!encoder.matches(d.password(),u.getPassword()))throw new ApiException(HttpStatus.UNAUTHORIZED,"Incorrect email or password");return new Session(jwt.issue(u.getEmail()),account(u));}
+ @Transactional public void register(Register d){if(users.findByEmail(d.email().toLowerCase().trim()).isPresent())throw new ApiException(HttpStatus.CONFLICT,"Email already registered");var u=new User();u.setName(d.name().trim());u.setEmail(d.email().toLowerCase().trim());u.setPassword(encoder.encode(d.password()));u.setRole("STUDENT");u.setEnabled(false);users.save(u);jdbc.update("insert into notifications (user_id,title,message,status) select id,?,?,'UNREAD' from users where role='ADMIN' and enabled=true", "Access request: "+u.getName(),u.getName()+" ("+u.getEmail()+") has requested student access. Review the request in User accounts, link their student profile, and activate their account when approved.");}
+ @Transactional public void password(String email,Password d){var u=current(email);if(!encoder.matches(d.currentPassword(),u.getPassword()))throw new ApiException(HttpStatus.BAD_REQUEST,"Current password is incorrect");u.setPassword(encoder.encode(d.newPassword()));users.save(u);}
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.axiom.edumanage.AuthServiceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-22T17:37:08.449Z" hostname="9daf2751cde3" time="11.451">
+  <properties/>
+  <testcase name="tokenTamperingRejected()" classname="com.axiom.edumanage.AuthServiceTest" time="0.316"/>
+  <testcase name="loginIssuesTokenAfterPasswordVerification()" classname="com.axiom.edumanage.AuthServiceTest" time="11.075"/>
+  <testcase name="disabledUsersNeverReceiveTokens()" classname="com.axiom.edumanage.AuthServiceTest" time="0.057"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

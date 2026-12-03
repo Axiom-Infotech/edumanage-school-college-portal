@@ -1,0 +1,10 @@
+{
+  "compose_yaml": "parsed",
+  "services": [
+    "db",
+    "backend",
+    "frontend"
+  ],
+  "referenced_local_files": "present",
+  "docker_runtime": "not executed"
+}

@@ -1,0 +1,13 @@
+{
+  "postgresql": "17.6",
+  "schema_seed": "passed",
+  "counts": {
+    "students": 50,
+    "teachers": 10,
+    "parents": 20,
+    "classes": 5,
+    "subjects": 10,
+    "attendance": 1000
+  },
+  "classroom_column": "passed"
+}
